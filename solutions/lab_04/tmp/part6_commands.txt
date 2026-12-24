@@ -1,0 +1,50 @@
+ 1069  sudo umount /mnt/vol1 /mnt/vol2 /mnt/vol3
+ 1070  sudo mount -a
+ 1071  mount | grep -E 'vol1|vol2|vol3'
+ 1072  df -hT /mnt/vol1 /mnt/vol2 /mnt/vol3
+ 1073  findmnt --verify
+ 1074  sudo findmnt --verify
+ 1075  findmnt /mnt/vol1 /mnt/vol2 /mnt/vol3
+ 1076  sudo findmnt /mnt/vol1 /mnt/vol2 /mnt/vol3
+ 1077  df -h
+ 1078  df -hT /mnt/vol1 /mnt/vol2 /mnt/
+ 1079  sudo findmnt /mnt/vol1
+ 1080  fstab
+ 1081  sudo fstab
+ 1082  nano /etc/fstab
+ 1083  cd /mnt/vol3/
+ 1084  touch test.txt
+ 1085  sudo touch test.txt
+ 1086  sudo nano test.txt 
+ 1087  sudo lvdisplay /dev/gr03/lv_mirror
+ 1088  sudo lvdisplay -m /dev/gr03/lv_mirror
+ 1089  sudo lvs -a -o name,devices,copy_percent
+ 1090  sudo pvs
+ 1091  mount | grep vol3
+ 1092  findmnt /mnt/vol3
+ 1093  df -hT /mnt/vol3
+ 1094  df -h
+ 1095  journalctl -b | grep gr03
+ 1096  sudo journalctl -b | grep gr03
+ 1097  dmesg
+ 1098  sudo dmesg
+ 1099  dmesg | grep -iE 'lvm|gr03|raid|dm-|sdh|sdg|error|fail'
+ 1100  sudo dmesg | grep -iE 'lvm|gr03|raid|dm-|sdh|sdg|error|fail'
+ 1101  sudo pvs
+ 1102  sudo vgs
+ 1103  sudo lvs -a -o+devices
+ 1104  sudo vgchange -ay --activationmode degraded gr03
+ 1105  sudo mount /dev/gr03/lv_mirror /mnt/vol3
+ 1106  cd /mnt/vol3
+ 1107  ls -a
+ 1108  cat test.txt 
+ 1109  lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT
+ 1110  sudo fdisk /dev/sdh
+ 1111  sudo pvcreate /dev/sdh1
+ 1112  sudo vgextend gr03 /dev/sdh1
+ 1113  sudo lvconvert --repair gr03/lv_mirror
+ 1114  sudo vgreduce --removemissing gr03
+ 1115  sudo vgs
+ 1116  sudo lvs -a -o name,copy_percent,devices
+ 1117  history
+ 1118  history | tail -50 >> ~/part6_commands.txt

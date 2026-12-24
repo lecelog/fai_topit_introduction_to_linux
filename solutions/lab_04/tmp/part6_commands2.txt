@@ -1,0 +1,15 @@
+ 1119  cd ~/
+ 1120  ls -a
+ 1121  tail -f /mnt/vol1/live.txt
+ 1122  sudo lvcreate -s -n snap1 -L 1G /dev/gr01/lv_linear
+ 1123  sudo vgs gr01
+ 1124  sudo mkdir -p /mnt/snap
+ 1125  sudo mount -o ro /dev/gr01/snap1 /mnt/snap
+ 1126  mount | grep snap
+ 1127  wc -l /mnt/snap/live.txt /mnt/vol1/live.txt
+ 1128  diff /mnt/snap/live.txt /mnt/vol1/live.txt | head -20
+ 1129  sudo umount /mnt/snap
+ 1130  sudo lvremove /dev/gr01/snap1
+ 1131  history
+ 1132  cat history | tail -15 >> part6_commands2.txt
+ 1133  history | tail -15 >> part6_commands2.txt
